@@ -114,13 +114,95 @@
       "id": "y1s3",
       "year": 1,
       "season": 3,
-      "songs": []
+      "songs": [
+        {
+          "no": 1,
+          "title": "小蚱蜢遇見大巨人",
+          "file": "audio/y1s3/01.m4a"
+        },
+        {
+          "no": 2,
+          "title": "交託耶和華",
+          "file": "audio/y1s3/02.m4a"
+        },
+        {
+          "no": 3,
+          "title": "基督精兵",
+          "file": "audio/y1s3/03.m4a"
+        },
+        {
+          "no": 4,
+          "title": "神的眼目",
+          "file": "audio/y1s3/04.m4a"
+        },
+        {
+          "no": 5,
+          "title": "神的話",
+          "file": "audio/y1s3/05.m4a"
+        },
+        {
+          "no": 6,
+          "title": "哈利路亞讚美主耶穌",
+          "file": "audio/y1s3/06.m4a"
+        },
+        {
+          "no": 7,
+          "title": "善惡對敵",
+          "file": "audio/y1s3/07.m4a"
+        },
+        {
+          "no": 8,
+          "title": "神是我力量的泉源",
+          "file": "audio/y1s3/08.m4a"
+        }
+      ]
     },
     {
       "id": "y1s4",
       "year": 1,
       "season": 4,
-      "songs": []
+      "songs": [
+        {
+          "no": 1,
+          "title": "我要做個好孩子",
+          "file": "audio/y1s4/01.m4a"
+        },
+        {
+          "no": 2,
+          "title": "神喜悅",
+          "file": "audio/y1s4/02.m4a"
+        },
+        {
+          "no": 3,
+          "title": "專心仰賴主",
+          "file": "audio/y1s4/03.m4a"
+        },
+        {
+          "no": 4,
+          "title": "倚靠耶和華聖名必得勝",
+          "file": "audio/y1s4/04.m4a"
+        },
+        {
+          "no": 6,
+          "title": "主最喜愛的小孩",
+          "file": "audio/y1s4/06.m4a"
+        },
+        {
+          "no": 7,
+          "title": "禱告",
+          "file": "audio/y1s4/07.m4a"
+        },
+        {
+          "no": 8,
+          "title": "榮耀榮耀哈利路亞",
+          "file": "audio/y1s4/08.m4a"
+        },
+        {
+          "no": 9,
+          "title": "祢的話",
+          "file": "audio/y1s4/09.m4a"
+        }
+      ]
     },
     {
       "id": "y2s1",
