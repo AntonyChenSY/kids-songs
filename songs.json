@@ -1,0 +1,308 @@
+{
+  "title": "真耶穌教會幼兒班詩歌範唱",
+  "seasons": [
+    {
+      "id": "y1s1",
+      "year": 1,
+      "season": 1,
+      "songs": [
+        {
+          "no": 1,
+          "title": "創造美好",
+          "file": "audio/y1s1/01.m4a"
+        },
+        {
+          "no": 2,
+          "title": "快樂安息日",
+          "file": "audio/y1s1/02.m4a"
+        },
+        {
+          "no": 3,
+          "title": "天父的聲音",
+          "file": "audio/y1s1/03.m4a"
+        },
+        {
+          "no": 4,
+          "title": "挪亞造方舟",
+          "file": "audio/y1s1/04.m4a"
+        },
+        {
+          "no": 5,
+          "title": "遵命有福",
+          "file": "audio/y1s1/05.m4a"
+        },
+        {
+          "no": 7,
+          "title": "愛心接待",
+          "file": "audio/y1s1/07.m4a"
+        },
+        {
+          "no": 8,
+          "title": "神喜歡誠實的小孩",
+          "file": "audio/y1s1/08.m4a"
+        },
+        {
+          "no": 9,
+          "title": "神的眼目",
+          "file": "audio/y1s1/09.m4a"
+        },
+        {
+          "no": 10,
+          "title": "雅各別怕",
+          "file": "audio/y1s1/10.m4a"
+        },
+        {
+          "no": 11,
+          "title": "散會歌",
+          "file": "audio/y1s1/11.m4a"
+        }
+      ]
+    },
+    {
+      "id": "y1s2",
+      "year": 1,
+      "season": 2,
+      "songs": [
+        {
+          "no": 1,
+          "title": "誰家的孩子最乖",
+          "file": "audio/y1s2/01.m4a"
+        },
+        {
+          "no": 2,
+          "title": "哈利路亞",
+          "file": "audio/y1s2/02.m4a"
+        },
+        {
+          "no": 3,
+          "title": "你不要懼怕",
+          "file": "audio/y1s2/03.m4a"
+        },
+        {
+          "no": 4,
+          "title": "讓我百姓離開",
+          "file": "audio/y1s2/04.m4a"
+        },
+        {
+          "no": 5,
+          "title": "獨一真神",
+          "file": "audio/y1s2/05.m4a"
+        },
+        {
+          "no": 7,
+          "title": "凡事倚靠神",
+          "file": "audio/y1s2/07.m4a"
+        },
+        {
+          "no": 8,
+          "title": "食糧從天降",
+          "file": "audio/y1s2/08.m4a"
+        },
+        {
+          "no": 9,
+          "title": "十誡",
+          "file": "audio/y1s2/09.m4a"
+        },
+        {
+          "no": 10,
+          "title": "樂意奉獻",
+          "file": "audio/y1s2/10.m4a"
+        }
+      ]
+    },
+    {
+      "id": "y1s3",
+      "year": 1,
+      "season": 3,
+      "songs": []
+    },
+    {
+      "id": "y1s4",
+      "year": 1,
+      "season": 4,
+      "songs": []
+    },
+    {
+      "id": "y2s1",
+      "year": 2,
+      "season": 1,
+      "songs": []
+    },
+    {
+      "id": "y2s2",
+      "year": 2,
+      "season": 2,
+      "songs": [
+        {
+          "no": 1,
+          "title": "只要相信",
+          "file": "audio/y2s2/01.m4a"
+        },
+        {
+          "no": 2,
+          "title": "起來建造吧",
+          "file": "audio/y2s2/02.m4a"
+        },
+        {
+          "no": 3,
+          "title": "信心使我得勝",
+          "file": "audio/y2s2/03.m4a"
+        },
+        {
+          "no": 4,
+          "title": "禱告的時候",
+          "file": "audio/y2s2/04.m4a"
+        },
+        {
+          "no": 5,
+          "title": "哈利路亞阿們",
+          "file": "audio/y2s2/05.m4a"
+        },
+        {
+          "no": 7,
+          "title": "哈利路亞",
+          "file": "audio/y2s2/07.m4a"
+        },
+        {
+          "no": 8,
+          "title": "我要讚美我救主",
+          "file": "audio/y2s2/08.m4a"
+        },
+        {
+          "no": 9,
+          "title": "小精兵大勇氣",
+          "file": "audio/y2s2/09.m4a"
+        },
+        {
+          "no": 10,
+          "title": "哦耶穌全能神",
+          "file": "audio/y2s2/10.m4a"
+        },
+        {
+          "no": 11,
+          "title": "要知足",
+          "file": "audio/y2s2/11.m4a"
+        }
+      ]
+    },
+    {
+      "id": "y2s3",
+      "year": 2,
+      "season": 3,
+      "songs": [
+        {
+          "no": 1,
+          "title": "耶穌降生",
+          "file": "audio/y2s3/01.m4a"
+        },
+        {
+          "no": 2,
+          "title": "我不害怕",
+          "file": "audio/y2s3/02.m4a"
+        },
+        {
+          "no": 3,
+          "title": "得人如魚",
+          "file": "audio/y2s3/03.m4a"
+        },
+        {
+          "no": 4,
+          "title": "耶穌在這",
+          "file": "audio/y2s3/04.m4a"
+        },
+        {
+          "no": 5,
+          "title": "何等奇妙的救主",
+          "file": "audio/y2s3/05.m4a"
+        },
+        {
+          "no": 6,
+          "title": "讚美真神",
+          "file": "audio/y2s3/06.m4a"
+        },
+        {
+          "no": 7,
+          "title": "神愛世人",
+          "file": "audio/y2s3/07.m4a"
+        },
+        {
+          "no": 8,
+          "title": "主耶穌愛我",
+          "file": "audio/y2s3/08.m4a"
+        },
+        {
+          "no": 9,
+          "title": "成為新人",
+          "file": "audio/y2s3/09.m4a"
+        },
+        {
+          "no": 11,
+          "title": "小孩的朋友",
+          "file": "audio/y2s3/11.m4a"
+        },
+        {
+          "no": 12,
+          "title": "禱告的時候",
+          "file": "audio/y2s3/12.m4a"
+        }
+      ]
+    },
+    {
+      "id": "y2s4",
+      "year": 2,
+      "season": 4,
+      "songs": [
+        {
+          "no": 1,
+          "title": "洗腳禮",
+          "file": "audio/y2s4/01.m4a"
+        },
+        {
+          "no": 2,
+          "title": "耶穌愛我，我也愛祂",
+          "file": "audio/y2s4/02.m4a"
+        },
+        {
+          "no": 3,
+          "title": "向主歌唱",
+          "file": "audio/y2s4/03.m4a"
+        },
+        {
+          "no": 4,
+          "title": "聖靈在我心",
+          "file": "audio/y2s4/04.m4a"
+        },
+        {
+          "no": 5,
+          "title": "耶穌再來",
+          "file": "audio/y2s4/05.m4a"
+        },
+        {
+          "no": 7,
+          "title": "背著十架",
+          "file": "audio/y2s4/07.m4a"
+        },
+        {
+          "no": 8,
+          "title": "是誰在叩門",
+          "file": "audio/y2s4/08.m4a"
+        },
+        {
+          "no": 9,
+          "title": "到各山嶺去傳揚",
+          "file": "audio/y2s4/09.m4a"
+        },
+        {
+          "no": 10,
+          "title": "感恩的祈禱",
+          "file": "audio/y2s4/10.m4a"
+        },
+        {
+          "no": 11,
+          "title": "主是我永遠朋友",
+          "file": "audio/y2s4/11.m4a"
+        }
+      ]
+    }
+  ]
+}

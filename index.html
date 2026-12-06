@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- 文字編碼 -->
+<meta charset="utf-8">
+<!-- 手機版面設定：寬度跟著螢幕、避免雙擊放大 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 網頁標題 -->
+<title>幼兒班詩歌範唱</title>
+<!-- PWA 安裝設定檔 -->
+<link rel="manifest" href="manifest.webmanifest">
+<!-- 瀏覽器上方列顏色 -->
+<meta name="theme-color" content="#F4EEE3">
+<!-- iPhone 加入主畫面的圖示 -->
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<!-- iPhone 加入主畫面後以全螢幕開啟 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- iPhone 主畫面上顯示的名稱 -->
+<meta name="apple-mobile-web-app-title" content="幼兒班詩歌">
+<!-- 分頁圖示 -->
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  /* 全站顏色與字型設定 */
+  :root {
+    --bg: #F4EEE3;            /* 背景：暖米色 */
+    --card: #FFFDF8;          /* 卡片底色 */
+    --ink: #2E2A24;           /* 主要文字 */
+    --muted: #8A8174;         /* 次要文字 */
+    --line: #E4DACA;          /* 分隔線 */
+    --y1: #3E7C6B;            /* 第一學年主色：松綠 */
+    --y1-soft: #E1EEE8;       /* 第一學年淺色 */
+    --y2: #B5643C;            /* 第二學年主色：陶土橘 */
+    --y2-soft: #F6E5DA;       /* 第二學年淺色 */
+    --accent: var(--y1);      /* 目前使用的主色（依學年切換） */
+    --accent-soft: var(--y1-soft); /* 目前使用的淺色 */
+    --radius: 18px;           /* 圓角大小 */
+    font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; /* 中文字型 */
+  }
+  /* 基本重設 */
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  /* 頁面本體 */
+  body { margin: 0; background: var(--bg); color: var(--ink); min-height: 100vh; }
+  /* 主要內容寬度，平板也不會太寬 */
+  main { max-width: 560px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 20px) 18px 170px; }
+  /* 頁首 */
+  header.top { display: flex; align-items: center; gap: 12px; min-height: 52px; margin-bottom: 18px; }
+  /* 頁首標題 */
+  header.top h1 { font-size: 22px; line-height: 1.3; margin: 0; font-weight: 700; letter-spacing: .02em; }
+  /* 頁首小字 */
+  header.top .sub { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  /* 返回按鈕 */
+  .back { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); font-size: 22px; color: var(--ink); cursor: pointer; }
+  /* 學年標題 */
+  h2.year { font-size: 15px; color: var(--muted); font-weight: 600; margin: 22px 4px 10px; letter-spacing: .08em; }
+  /* 季別按鈕排列：兩欄 */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  /* 季別按鈕 */
+  .season-btn { border: 0; border-radius: var(--radius); padding: 20px 16px; text-align: left; cursor: pointer; min-height: 104px; display: flex; flex-direction: column; justify-content: space-between; }
+  /* 第一學年按鈕配色 */
+  .season-btn.y1 { background: var(--y1); color: #fff; }
+  /* 第二學年按鈕配色 */
+  .season-btn.y2 { background: var(--y2); color: #fff; }
+  /* 季別按鈕主文字 */
+  .season-btn .big { font-size: 24px; font-weight: 700; }
+  /* 季別按鈕小字 */
+  .season-btn .small { font-size: 14px; opacity: .85; }
+  /* 尚未上架的季別 */
+  .season-btn:disabled { background: #E6DED1; color: #A39A8C; cursor: default; }
+  /* 整季循環大按鈕 */
+  .loop-all { width: 100%; border: 0; border-radius: var(--radius); background: var(--accent); color: #fff; font-size: 19px; font-weight: 700; padding: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 16px; }
+  /* 歌曲清單 */
+  ol.songs { list-style: none; margin: 0; padding: 0; background: var(--card); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  /* 歌曲之間的分隔線 */
+  ol.songs li + li { border-top: 1px solid var(--line); }
+  /* 單一歌曲按鈕 */
+  .song { width: 100%; border: 0; background: transparent; display: flex; align-items: center; gap: 14px; padding: 16px; text-align: left; font-size: 19px; color: var(--ink); cursor: pointer; min-height: 64px; }
+  /* 歌曲序號圓圈 */
+  .song .no { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 15px; font-weight: 700; display: grid; place-items: center; }
+  /* 正在播放的歌曲 */
+  .song.playing { background: var(--accent-soft); font-weight: 700; }
+  /* 正在播放的序號改成實心 */
+  .song.playing .no { background: var(--accent); color: #fff; }
+  /* 下方播放列 */
+  .player { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgba(46,42,36,.08); padding: 12px 18px calc(env(safe-area-inset-bottom) + 12px); transform: translateY(110%); transition: transform .25s ease; }
+  /* 有歌在播時顯示播放列 */
+  .player.show { transform: none; }
+  /* 播放列內容寬度 */
+  .player .inner { max-width: 560px; margin: 0 auto; }
+  /* 播放中歌名 */
+  .now { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* 播放中所屬季別 */
+  .now-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  /* 進度條 */
+  .bar { height: 4px; background: var(--line); border-radius: 2px; margin: 10px 0 12px; overflow: hidden; }
+  /* 進度條填色 */
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+  /* 控制按鈕排列 */
+  .ctrls { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  /* 一般控制按鈕 */
+  .ctrl { border: 1px solid var(--line); background: var(--card); border-radius: 14px; height: 52px; min-width: 52px; padding: 0 12px; font-size: 15px; color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+  /* 播放/暫停主按鈕 */
+  .ctrl.main { background: var(--accent); border-color: var(--accent); color: #fff; width: 64px; height: 64px; border-radius: 50%; }
+  /* 單曲、整季循環鍵：圖示在上、文字在下，窄螢幕也放得下 */
+  #btnRepeatOne, #btnRepeatAll { flex-direction: column; gap: 2px; font-size: 12px; min-width: 64px; padding: 0 8px; white-space: nowrap; }
+  /* 循環模式開啟時的樣式 */
+  .ctrl.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  /* 圖示大小 */
+  svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+  /* 主按鈕圖示較大 */
+  .ctrl.main svg { width: 28px; height: 28px; }
+  /* 頁尾提示 */
+  .hint { font-size: 13px; color: var(--muted); text-align: center; margin-top: 24px; line-height: 1.6; }
+  /* 讀取錯誤提示 */
+  .error { background: #FBE9E4; color: #8A3B22; padding: 14px; border-radius: 12px; font-size: 15px; }
+</style>
+</head>
+<body>
+<!-- 畫面內容由下方程式產生 -->
+<main id="app"></main>
+
+<!-- 下方固定播放列 -->
+<div class="player" id="player">
+  <div class="inner">
+    <!-- 目前播放的歌名 -->
+    <div class="now" id="nowTitle"></div>
+    <!-- 目前播放的季別與模式 -->
+    <div class="now-sub" id="nowSub"></div>
+    <!-- 播放進度 -->
+    <div class="bar"><i id="progress"></i></div>
+    <div class="ctrls">
+      <!-- 單曲循環切換 -->
+      <button class="ctrl" id="btnRepeatOne" aria-label="單曲循環">
+        <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4zm-4-2V9h-1l-2 1v1h1.5v4H13z"/></svg>單曲
+      </button>
+      <!-- 上一首 -->
+      <button class="ctrl" id="btnPrev" aria-label="上一首">
+        <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      </button>
+      <!-- 播放/暫停 -->
+      <button class="ctrl main" id="btnPlay" aria-label="播放或暫停"></button>
+      <!-- 下一首 -->
+      <button class="ctrl" id="btnNext" aria-label="下一首">
+        <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+      </button>
+      <!-- 整季循環切換 -->
+      <button class="ctrl" id="btnRepeatAll" aria-label="整季循環">
+        <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>整季
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- 唯一的播放器，重複使用同一個才能在螢幕鎖定時連續播放 -->
+<audio id="audio" preload="auto" playsinline></audio>
+
+<script>
+// ===== 圖示 =====
+const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';            // 播放圖示
+const ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'; // 暫停圖示
+const ICON_LOOP = '<svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>'; // 循環圖示
+
+// ===== 中文數字 =====
+const ZH = ['', '一', '二', '三', '四'];                 // 學年、季別轉中文
+
+// ===== 取得畫面元素 =====
+const app = document.getElementById('app');              // 主內容區
+const audio = document.getElementById('audio');          // 播放器
+const player = document.getElementById('player');        // 播放列
+const nowTitle = document.getElementById('nowTitle');    // 播放中歌名
+const nowSub = document.getElementById('nowSub');        // 播放中季別
+const progress = document.getElementById('progress');    // 進度條
+const btnPlay = document.getElementById('btnPlay');      // 播放鍵
+const btnPrev = document.getElementById('btnPrev');      // 上一首
+const btnNext = document.getElementById('btnNext');      // 下一首
+const btnRepeatOne = document.getElementById('btnRepeatOne'); // 單曲循環鍵
+const btnRepeatAll = document.getElementById('btnRepeatAll'); // 整季循環鍵
+
+// ===== 播放狀態 =====
+let data = null;          // songs.json 內容
+let queue = [];           // 目前播放的那一季歌曲
+let queueSeason = null;   // 目前播放的季別
+let index = -1;           // 目前播放第幾首（陣列位置）
+let mode = 'once';        // 播放模式：once 播完停止、one 單曲循環、all 整季循環
+
+// ===== 季別名稱 =====
+function seasonName(s) {
+  return `第${ZH[s.year]}學年 第${ZH[s.season]}季`;      // 例：第一學年 第一季
+}
+
+// ===== 依學年切換主色 =====
+function setAccent(year) {
+  const r = document.documentElement.style;              // 取得根元素樣式
+  r.setProperty('--accent', `var(--y${year})`);          // 主色
+  r.setProperty('--accent-soft', `var(--y${year}-soft)`);// 淺色
+}
+
+// ===== 第一層：8 個季別按鈕 =====
+function renderHome() {
+  setAccent(1);                                          // 首頁用第一學年配色
+  app.innerHTML = '';                                    // 清空畫面
+  const head = document.createElement('header');         // 建立頁首
+  head.className = 'top';                                // 套用頁首樣式
+  head.innerHTML = '<div><h1></h1><div class="sub">點選季別開始聆聽</div></div>'; // 頁首內容
+  head.querySelector('h1').textContent = data.title;     // 放入網站標題
+  app.appendChild(head);                                 // 加到畫面
+  for (const y of [1, 2]) {                              // 兩個學年
+    const h = document.createElement('h2');              // 學年標題
+    h.className = 'year';                                // 套用樣式
+    h.textContent = `第${ZH[y]}學年`;                     // 標題文字
+    app.appendChild(h);                                  // 加到畫面
+    const grid = document.createElement('div');          // 兩欄按鈕區
+    grid.className = 'grid';                             // 套用樣式
+    for (const s of data.seasons.filter(x => x.year === y)) { // 該學年的四季
+      const b = document.createElement('button');        // 建立按鈕
+      b.className = `season-btn y${y}`;                  // 依學年配色
+      const n = s.songs.length;                          // 這季的歌曲數
+      b.innerHTML = `<span class="big">第${ZH[s.season]}季</span><span class="small">${n ? n + ' 首' : '準備中'}</span>`; // 按鈕文字
+      if (!n) b.disabled = true;                         // 沒有歌的季別不能點
+      b.onclick = () => go(s.id);                        // 點了進入第二層
+      grid.appendChild(b);                               // 加到按鈕區
+    }
+    app.appendChild(grid);                               // 按鈕區加到畫面
+  }
+  const hint = document.createElement('p');              // 安裝提示
+  hint.className = 'hint';                               // 套用樣式
+  hint.innerHTML = 'iPhone：分享 → 加入主畫面<br>Android：選單 → 安裝應用程式'; // 提示文字
+  app.appendChild(hint);                                 // 加到畫面
+  window.scrollTo(0, 0);                                 // 回到頁面頂端
+}
+
+// ===== 第二層：某一季的歌曲清單 =====
+function renderSeason(id) {
+  const s = data.seasons.find(x => x.id === id);         // 找到這一季
+  if (!s || !s.songs.length) return renderHome();        // 找不到或沒歌就回首頁
+  setAccent(s.year);                                     // 依學年配色
+  app.innerHTML = '';                                    // 清空畫面
+  const head = document.createElement('header');         // 建立頁首
+  head.className = 'top';                                // 套用樣式
+  head.innerHTML = `<button class="back" aria-label="返回">&#8592;</button><div><h1>${seasonName(s)}</h1><div class="sub">${s.songs.length} 首詩歌</div></div>`; // 返回鍵與標題
+  head.querySelector('.back').onclick = () => go('');    // 返回首頁
+  app.appendChild(head);                                 // 加到畫面
+  const all = document.createElement('button');          // 整季循環按鈕
+  all.className = 'loop-all';                            // 套用樣式
+  all.innerHTML = ICON_LOOP + '本季全部循環播放';          // 按鈕文字
+  all.onclick = () => { mode = 'all'; playAt(s, 0); };   // 從第一首開始整季循環
+  app.appendChild(all);                                  // 加到畫面
+  const ol = document.createElement('ol');               // 歌曲清單
+  ol.className = 'songs';                                // 套用樣式
+  s.songs.forEach((song, i) => {                         // 逐首建立
+    const li = document.createElement('li');             // 清單項目
+    const b = document.createElement('button');          // 歌曲按鈕
+    b.className = 'song';                                // 套用樣式
+    b.dataset.file = song.file;                          // 記住檔案路徑，標示播放中用
+    b.innerHTML = `<span class="no">${song.no}</span><span class="t"></span>`; // 序號與歌名位置
+    b.querySelector('.t').textContent = song.title;      // 放入歌名
+    b.onclick = () => { if (mode === 'all') mode = 'once'; playAt(s, i); }; // 點單首：取消整季循環，播這首
+    li.appendChild(b);                                   // 按鈕放進項目
+    ol.appendChild(li);                                  // 項目放進清單
+  });
+  app.appendChild(ol);                                   // 清單加到畫面
+  markPlaying();                                         // 標示正在播放的歌
+  window.scrollTo(0, 0);                                 // 回到頁面頂端
+}
+
+// ===== 換頁：用網址 # 記錄目前在哪一層，手機返回鍵也能用 =====
+function go(id) {
+  location.hash = id ? '#' + id : '';                    // 改網址
+}
+function route() {
+  const id = location.hash.slice(1);                     // 取出季別 id
+  id ? renderSeason(id) : renderHome();                  // 有 id 顯示清單，否則首頁
+}
+window.addEventListener('hashchange', route);            // 網址變動時重新顯示
+
+// ===== 播放某季的第 i 首 =====
+function playAt(s, i) {
+  queueSeason = s;                                       // 記住播放中的季別
+  queue = s.songs;                                       // 記住播放清單
+  index = i;                                             // 記住第幾首
+  const song = queue[index];                             // 取出歌曲
+  audio.src = song.file;                                 // 指定音檔
+  audio.loop = (mode === 'one');                         // 單曲循環交給播放器處理
+  audio.play().catch(() => {});                          // 開始播放（失敗時不跳錯誤）
+  player.classList.add('show');                          // 顯示播放列
+  updatePlayer();                                        // 更新播放列文字
+  markPlaying();                                         // 更新清單標示
+  setMediaSession(song);                                 // 更新鎖定畫面資訊
+}
+
+// ===== 更新播放列 =====
+function updatePlayer() {
+  if (index < 0) return;                                 // 尚未播放就不處理
+  const song = queue[index];                             // 目前歌曲
+  nowTitle.textContent = `${song.no}. ${song.title}`;    // 顯示歌名
+  const label = { once: '', one: '・單曲循環', all: '・整季循環' }[mode]; // 模式文字
+  nowSub.textContent = seasonName(queueSeason) + label;  // 顯示季別與模式
+  btnRepeatOne.classList.toggle('on', mode === 'one');   // 單曲循環鍵亮燈
+  btnRepeatAll.classList.toggle('on', mode === 'all');   // 整季循環鍵亮燈
+  btnPlay.innerHTML = audio.paused ? ICON_PLAY : ICON_PAUSE; // 播放鍵圖示
+}
+
+// ===== 在清單上標示播放中的歌 =====
+function markPlaying() {
+  const cur = index >= 0 ? queue[index].file : null;     // 目前播放的檔案
+  document.querySelectorAll('.song').forEach(b => {      // 逐一檢查清單按鈕
+    b.classList.toggle('playing', b.dataset.file === cur); // 符合的加上標示
+  });
+}
+
+// ===== 下一首 / 上一首 =====
+function next(auto) {
+  if (index < 0) return;                                 // 尚未播放就不處理
+  if (index + 1 < queue.length) return playAt(queueSeason, index + 1); // 還有下一首就播
+  if (!auto || mode === 'all') return playAt(queueSeason, 0); // 手動按或整季循環：回到第一首
+  updatePlayer();                                        // 播完最後一首就停止
+}
+function prev() {
+  if (index < 0) return;                                 // 尚未播放就不處理
+  if (audio.currentTime > 3) { audio.currentTime = 0; return; } // 播超過 3 秒：回到本首開頭
+  playAt(queueSeason, (index - 1 + queue.length) % queue.length); // 否則播上一首
+}
+
+// ===== 播放器事件 =====
+audio.addEventListener('ended', () => {                  // 一首播完
+  if (mode === 'all') next(true);                        // 整季循環：自動下一首
+  else updatePlayer();                                   // 其他模式：停止（單曲循環由 loop 處理）
+});
+audio.addEventListener('play', updatePlayer);            // 開始播放時更新按鈕
+audio.addEventListener('pause', updatePlayer);           // 暫停時更新按鈕
+audio.addEventListener('timeupdate', () => {             // 播放進度變動
+  const p = audio.duration ? audio.currentTime / audio.duration * 100 : 0; // 計算百分比
+  progress.style.width = p + '%';                        // 更新進度條
+});
+
+// ===== 按鈕事件 =====
+btnPlay.onclick = () => audio.paused ? audio.play() : audio.pause(); // 播放/暫停切換
+btnNext.onclick = () => next(false);                     // 下一首
+btnPrev.onclick = prev;                                  // 上一首
+btnRepeatOne.onclick = () => {                           // 單曲循環切換
+  mode = mode === 'one' ? 'once' : 'one';                // 開或關
+  audio.loop = (mode === 'one');                         // 同步給播放器
+  updatePlayer();                                        // 更新畫面
+};
+btnRepeatAll.onclick = () => {                           // 整季循環切換
+  mode = mode === 'all' ? 'once' : 'all';                // 開或關
+  audio.loop = false;                                    // 整季循環時不重複單首
+  updatePlayer();                                        // 更新畫面
+};
+
+// ===== 鎖定畫面、藍牙耳機、車用音響的控制 =====
+function setMediaSession(song) {
+  if (!('mediaSession' in navigator)) return;            // 不支援就略過
+  navigator.mediaSession.metadata = new MediaMetadata({  // 鎖定畫面顯示資訊
+    title: song.title,                                   // 歌名
+    artist: seasonName(queueSeason),                     // 季別
+    album: data.title,                                   // 網站名稱
+    artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] // 封面圖
+  });
+}
+if ('mediaSession' in navigator) {                       // 支援時設定控制鍵
+  navigator.mediaSession.setActionHandler('play', () => audio.play());       // 播放
+  navigator.mediaSession.setActionHandler('pause', () => audio.pause());     // 暫停
+  navigator.mediaSession.setActionHandler('nexttrack', () => next(false));   // 下一首
+  navigator.mediaSession.setActionHandler('previoustrack', prev);            // 上一首
+}
+
+// ===== 啟動：讀取歌曲清單 =====
+fetch('songs.json', { cache: 'no-cache' })               // 每次都檢查有沒有新歌
+  .then(r => r.json())                                   // 轉成資料
+  .then(j => { data = j; document.title = j.title; route(); }) // 顯示畫面
+  .catch(() => { app.innerHTML = '<p class="error">讀取歌曲清單失敗，請確認網路後重新開啟。</p>'; }); // 讀取失敗提示
+btnPlay.innerHTML = ICON_PLAY;                           // 播放鍵預設圖示
+
+// ===== 註冊 Service Worker：可安裝、可離線 =====
+if ('serviceWorker' in navigator) {                      // 瀏覽器支援才註冊
+  navigator.serviceWorker.register('sw.js');             // 註冊
+}
+</script>
+</body>
+</html>
