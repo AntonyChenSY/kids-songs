@@ -1,6 +1,6 @@
 // Service Worker：讓網站可安裝到手機、播過的歌沒有網路也能聽
 // 更新網頁程式時，把版本號加 1，家長端就會換成新版
-const VERSION = 'v1';                                    // 程式版本
+const VERSION = 'v2';                                    // 程式版本
 const SHELL = 'shell-' + VERSION;                        // 網頁本體的快取名稱
 const AUDIO = 'audio-v1';                                // 音檔快取名稱（不隨版本清除）
 const SHELL_FILES = [                                    // 網頁本體檔案清單
@@ -42,7 +42,8 @@ self.addEventListener('fetch', e => {
     );
     return;
   }
-  if (url.pathname.includes('/audio/')) {                // 音檔
+  if (url.pathname.includes('/video/')) return;          // 影片檔案大，不存快取，直接上網播放
+  if (url.pathname.includes('/audio/') || url.pathname.includes('/acc/')) { // 範唱與伴奏
     e.respondWith(serveAudio(e, url));                   // 交給音檔處理函式
     return;
   }
