@@ -201,6 +201,18 @@
   .sheet .opts button.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
   /* 關閉定時佔滿整列 */
   .sheet .opts .wide { grid-column: 1 / -1; }
+  /* 歌詞面板：比定時選單高，可捲動 */
+  .sheet.lyrics { max-height: 72vh; display: flex; flex-direction: column; }
+  /* 歌詞面板標題列 */
+  .sheet.lyrics .lhead { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; max-width: 520px; width: 100%; margin-left: auto; margin-right: auto; }
+  /* 歌詞面板標題 */
+  .sheet.lyrics h3 { flex: 1; margin: 0; text-align: left; }
+  /* 收起按鈕 */
+  .sheet.lyrics .close { flex: none; height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); font-size: 16px; color: var(--ink); cursor: pointer; }
+  /* 歌詞內容：大字、行距寬 */
+  .lyric-body { overflow-y: auto; font-size: 22px; line-height: 1.9; white-space: pre-line; max-width: 520px; width: 100%; margin: 0 auto; padding: 4px 2px 8px; }
+  /* 隱藏的小按鈕 */
+  .chip.hide { display: none; }
   /* 提示訊息 */
   .toast { position: fixed; left: 50%; bottom: 220px; transform: translateX(-50%); background: rgba(46,42,36,.92); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 15px; z-index: 30; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 86vw; text-align: center; }
   /* 顯示提示 */
@@ -228,6 +240,8 @@
         <div class="now-sub" id="nowSub"></div>
       </div>
       <!-- 定時停止 -->
+      <!-- 歌詞（範唱、伴奏且有歌詞時才出現） -->
+      <button class="chip hide" id="btnLyrics" aria-label="歌詞"><svg viewBox="0 0 24 24"><path d="M4 5h16v2H4zm0 4h16v2H4zm0 4h10v2H4zm0 4h10v2H4zm13 0 4-3v6z"/></svg>歌詞</button>
       <button class="chip" id="btnTimer" aria-label="定時停止"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.96 8.96 0 0 0 12 4a9 9 0 1 0 9 9c0-2.12-.74-4.07-1.97-5.61zM12 20a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg><span id="timerLabel">定時</span></button>
       <!-- 分享這首 -->
       <button class="chip" id="btnShare" aria-label="分享這首"><svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg>分享</button>
@@ -251,6 +265,11 @@
 
 <!-- 定時停止選單 -->
 <div class="sheet-bg" id="sheetBg"></div>
+<!-- 歌詞面板 -->
+<div class="sheet lyrics" id="lyricSheet">
+  <div class="lhead"><h3 id="lyricTitle"></h3><button class="close" id="btnLyricClose">收起</button></div>
+  <div class="lyric-body" id="lyricBody"></div>
+</div>
 <div class="sheet" id="sheet">
   <h3>定時停止播放</h3>
   <div class="opts" id="timerOpts"></div>
@@ -596,6 +615,9 @@ function updatePlayer() {                                // 更新播放列
   btnRepeatOne.classList.toggle('on', mode === 'one');   // 單曲鍵
   btnRepeatAll.classList.toggle('on', mode === 'all');   // 整季鍵
   btnPlay.innerHTML = media.paused ? ICON_PLAY : ICON_PAUSE; // 播放鍵
+  const hasLyrics = !!song.lyrics && queueKind !== 'video'; // 範唱、伴奏且有歌詞
+  btnLyrics.classList.toggle('hide', !hasLyrics);        // 沒有就不顯示歌詞鍵
+  if (lyricSheet.classList.contains('show')) hasLyrics ? fillLyrics(song) : closeSheet(); // 面板開著時跟著換歌
 }
 function markPlaying() {                                 // 標示播放中
   const cur = index >= 0 ? queue[index].key : null;      // 目前歌曲代碼
@@ -648,7 +670,20 @@ function openSheet() {                                   // 打開選單
   });
   sheetBg.classList.add('show'); sheet.classList.add('show'); // 顯示
 }
-function closeSheet() { sheetBg.classList.remove('show'); sheet.classList.remove('show'); } // 關閉選單
+function closeSheet() { sheetBg.classList.remove('show'); sheet.classList.remove('show'); lyricSheet.classList.remove('show'); } // 關閉選單與歌詞
+// ===== 歌詞 =====
+const btnLyrics = $('btnLyrics'), lyricSheet = $('lyricSheet'), lyricTitle = $('lyricTitle'), lyricBody = $('lyricBody'); // 歌詞相關元素
+function fillLyrics(song) {                              // 放入目前歌曲的歌詞
+  lyricTitle.textContent = song.title;                   // 歌名
+  lyricBody.textContent = song.lyrics;                   // 歌詞（換行照原樣顯示）
+  lyricBody.scrollTop = 0;                               // 回到最上面
+}
+btnLyrics.onclick = () => {                              // 打開歌詞
+  if (index < 0) return;                                 // 尚未播放
+  fillLyrics(queue[index]);                              // 放入歌詞
+  sheetBg.classList.add('show'); lyricSheet.classList.add('show'); // 顯示
+};
+$('btnLyricClose').onclick = closeSheet;                 // 收起
 sheetBg.onclick = closeSheet;                            // 點背景關閉
 btnTimer.onclick = openSheet;                            // 點定時鍵打開
 function setTimer(v) {                                   // 設定定時

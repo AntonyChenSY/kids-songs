@@ -12,6 +12,7 @@
      "sing": "audio/y1s1/01.m4a",
      "acc": null,
      "video": "video/y1s1/01.mp4",
+     "lyrics": "窗外麻雀嘰嘰喳喳，\n樹上蟬兒唧唧唧唧，\n地上螞蟻咿呀咿呀，\n神看一切都是美好。",
      "file": "audio/y1s1/01.m4a"
     },
     {
@@ -20,6 +21,7 @@
      "sing": "audio/y1s1/02.m4a",
      "acc": "acc/y1s1/02.m4a",
      "video": "video/y1s1/02.mp4",
+     "lyrics": "起初，神創造天地；\n第一天有光明；\n第二天創造空氣；\n第三天有陸地；\n\n第四天日月星星；\n第五天鳥和魚；\n第六天人類動物；\n第七天神休息。\n\n第七天是安息日，\n我們快樂安息，\n放下世上的憂慮，\n來到祂懷裡。",
      "file": "audio/y1s1/02.m4a"
     },
     {
@@ -28,6 +30,7 @@
      "sing": "audio/y1s1/03.m4a",
      "acc": null,
      "video": "video/y1s1/03.mp4",
+     "lyrics": "天父的聲音在哪裡？\n安靜聽，在每天禱告裡。\n\n天父的回答在哪裡？\n仔細看，在每頁聖經裡。\n\n天父的祝福在哪裡？\n耐心等，在每次盼望裡。",
      "file": "audio/y1s1/03.m4a"
     },
     {
@@ -36,6 +39,7 @@
      "sing": "audio/y1s1/04.m4a",
      "acc": "acc/y1s1/04.m4a",
      "video": "video/y1s1/04.mp4",
+     "lyrics": "挪亞造方舟，叩叩叩！\n大雨快來囉！轟隆隆！\n全家進方舟，都得救！\n雨後出現彩虹，是愛的記號。",
      "file": "audio/y1s1/04.m4a"
     },
     {
@@ -44,6 +48,7 @@
      "sing": "audio/y1s1/05.m4a",
      "acc": "acc/y1s1/05.m4a",
      "video": "video/y1s1/05.mp4",
+     "lyrics": "遵命令的人是有福，\n誠哉，遵命是有福！\n遵命令的人是有福，\n有福，有福，屬忠僕。",
      "file": "audio/y1s1/05.m4a"
     },
     {
@@ -52,6 +57,7 @@
      "sing": "audio/y1s1/07.m4a",
      "acc": "acc/y1s1/07.m4a",
      "video": "video/y1s1/07.mp4",
+     "lyrics": "歡迎客人到家裡，\n愛心接待不失禮，\n點心、水果，別客氣！\n相親相愛在主裡。",
      "file": "audio/y1s1/07.m4a"
     },
     {
@@ -60,6 +66,7 @@
      "sing": "audio/y1s1/08.m4a",
      "acc": "acc/y1s1/08.m4a",
      "video": "video/y1s1/08.mp4",
+     "lyrics": "我要把心事都告訴神，\n祂知道我的心聲，\n我要用心靈誠實拜神，\n祂喜悅誠實的人。",
      "file": "audio/y1s1/08.m4a"
     },
     {
@@ -68,6 +75,7 @@
      "sing": "audio/y1s1/09.m4a",
      "acc": null,
      "video": "video/y1s1/09.mp4",
+     "lyrics": "神的眼目無所不在，\n鑒察所有好與壞。\n別忘記神都知道，\n我所思所想。",
      "file": "audio/y1s1/09.m4a"
     },
     {
@@ -76,6 +84,7 @@
      "sing": "audio/y1s1/10.m4a",
      "acc": "acc/y1s1/10.m4a",
      "video": "video/y1s1/10.mp4",
+     "lyrics": "雅各的心裡很害怕，\n求主來保護他。\n勇敢說出道歉的話，\n哥哥就原諒他。",
      "file": "audio/y1s1/10.m4a"
     },
     {
@@ -84,6 +93,7 @@
      "sing": null,
      "acc": null,
      "video": "video/y1s1/11.mp4",
+     "lyrics": "主耶穌愛我家，\n我的家似天堂，\n每個人都愛家，\n我的家有溫暖，\n每個人都付出，\n我的家有甜蜜，\n每個人都珍惜，\n永幸福！\n\n讓主愛住你家，\n讓主恩住我家，\n不分日夜，春夏秋冬，\n永忍耐、永包容、永相信、永盼望，\n這個家一定是主同在快樂地！",
      "file": null
     }
    ]
@@ -415,6 +425,7 @@
      "sing": "audio/y2s2/01.m4a",
      "acc": "acc/y2s2/01.m4a",
      "video": "video/y2s2/01.mp4",
+     "lyrics": "只要相信，只要相信，\n在神凡事都能，\n只要相信。\n只要相信，只要相信，\n在神凡事都能，\n只要相信。",
      "file": "audio/y2s2/01.m4a"
     },
     {
@@ -423,6 +434,7 @@
      "sing": "audio/y2s2/02.m4a",
      "acc": "acc/y2s2/02.m4a",
      "video": "video/y2s2/02.mp4",
+     "lyrics": "起來建造吧，奮勇做善工，\n神施恩的手必會幫助我，\n起來建造吧，奮勇做善工，\n神必會幫助我。",
      "file": "audio/y2s2/02.m4a"
     },
     {
@@ -431,6 +443,7 @@
      "sing": "audio/y2s2/03.m4a",
      "acc": "acc/y2s2/03.m4a",
      "video": "video/y2s2/03.mp4",
+     "lyrics": "信！使我全得勝。\n信！使我全得勝。\n喔！榮耀的大勝利，\n勝世界靠信心。",
      "file": "audio/y2s2/03.m4a"
     },
     {
@@ -439,6 +452,7 @@
      "sing": "audio/y2s2/04.m4a",
      "acc": null,
      "video": "yt:8yRdl66wIkI",
+     "lyrics": "親愛的天父，禱告的時候，\n我知道祢都垂聽，謝謝祢；\n親愛的天父，禱告的時候，\n祢知道我所需要，我要感謝祢。",
      "file": "audio/y2s2/04.m4a"
     },
     {
@@ -447,6 +461,7 @@
      "sing": "audio/y2s2/05.m4a",
      "acc": "acc/y2s2/05.m4a",
      "video": "video/y2s2/05.mp4",
+     "lyrics": "求告耶穌哈利路亞！\n歌頌耶穌哈利路亞！\n主的話語存在你心，\n哈利路亞阿們！",
      "file": "audio/y2s2/05.m4a"
     },
     {
@@ -455,6 +470,7 @@
      "sing": "audio/y2s2/07.m4a",
      "acc": "acc/y2s2/07.m4a",
      "video": "video/y2s2/07.mp4",
+     "lyrics": "哈利路，哈利路，\n哈利，哈利路亞！\n哈利路，哈利路，\n哈利路亞讚美主！",
      "file": "audio/y2s2/07.m4a"
     },
     {
@@ -463,6 +479,7 @@
      "sing": "audio/y2s2/08.m4a",
      "acc": "acc/y2s2/08.m4a",
      "video": "yt:B-Ad8aF9YMA",
+     "lyrics": "哈利路亞哈利路，我要讚美我救主，\n哈利路亞哈利路，我要讚美我救主。\n\n救贖我，看顧我，我要讚美我救主，\n保護我，引導我，我要讚美我救主。\n\n哈利路亞哈利路，我要讚美我救主，\n哈利路亞哈利路，我要讚美我救主。",
      "file": "audio/y2s2/08.m4a"
     },
     {
@@ -471,6 +488,7 @@
      "sing": "audio/y2s2/09.m4a",
      "acc": "acc/y2s2/09.m4a",
      "video": "video/y2s2/09.mp4",
+     "lyrics": "我願做福音小小精兵，\n勇敢前進，聽主命令，\n得大勇氣，\n我願做福音小小精兵，\n聽主命令，\n目標清楚總不放棄，\n哈利路亞！",
      "file": "audio/y2s2/09.m4a"
     },
     {
@@ -479,6 +497,7 @@
      "sing": "audio/y2s2/10.m4a",
      "acc": "acc/y2s2/10.m4a",
      "video": "video/y2s2/10.mp4",
+     "lyrics": "哦！耶穌是我主，\n祂是獨一真神。\n賞賜、收取，建造、拆毀，\n哦耶穌全能神。",
      "file": "audio/y2s2/10.m4a"
     },
     {
@@ -487,6 +506,7 @@
      "sing": "audio/y2s2/11.m4a",
      "acc": "acc/y2s2/11.m4a",
      "video": "video/y2s2/11.mp4",
+     "lyrics": "喜樂哪裡來？從知足而來，\n知足哪裡來？從賞賜的神而來，\n有，感謝神，\n沒有，也感謝神！",
      "file": "audio/y2s2/11.m4a"
     }
    ]
@@ -502,6 +522,7 @@
      "sing": "audio/y2s3/01.m4a",
      "acc": "acc/y2s3/01.m4a",
      "video": "video/y2s3/01.mp4",
+     "lyrics": "客店的小牧槽，無棉被無床，\n小小的主耶穌，睡覺到天明，\n眾明星都望著，主睡的地方，\n小小的主耶穌，睡在乾草上。\n\n恭敬求主耶穌，靠近我身旁，\n愛護我接受我，做主的小羊，\n也保護眾孩童，大家都安康，\n讓我們都能夠，跟主到天堂。",
      "file": "audio/y2s3/01.m4a"
     },
     {
@@ -510,6 +531,7 @@
      "sing": "audio/y2s3/02.m4a",
      "acc": "acc/y2s3/02.m4a",
      "video": "video/y2s3/02.mp4",
+     "lyrics": "我不害怕宣揚主的名，\n也不怕伸張祂公義。\n我不害怕高舉祂的名，\n且要榮耀祂十架。",
      "file": "audio/y2s3/02.m4a"
     },
     {
@@ -518,6 +540,7 @@
      "sing": "audio/y2s3/03.m4a",
      "acc": "acc/y2s3/03.m4a",
      "video": "video/y2s3/03.mp4",
+     "lyrics": "我要叫你得人如魚，\n得人如魚，得人如魚。\n我要叫你得人如魚，\n你若跟從我。\n你若跟從我，你若跟從我，\n我要叫你得人如魚，\n你若跟從我。",
      "file": "audio/y2s3/03.m4a"
     },
     {
@@ -526,6 +549,7 @@
      "sing": "audio/y2s3/04.m4a",
      "acc": "acc/y2s3/04.m4a",
      "video": "video/y2s3/04.mp4",
+     "lyrics": "每當我傷心難過，\n每當我心情低落，\n耶穌說當你需要我，\n我在這裡，不要怕。",
      "file": "audio/y2s3/04.m4a"
     },
     {
@@ -534,6 +558,7 @@
      "sing": "audio/y2s3/05.m4a",
      "acc": "acc/y2s3/05.m4a",
      "video": "video/y2s3/05.mp4",
+     "lyrics": "何等奇妙的救主，\n是耶穌我救主，\n何等奇妙的救主，\n是耶穌我主。",
      "file": "audio/y2s3/05.m4a"
     },
     {
@@ -542,6 +567,7 @@
      "sing": "audio/y2s3/07.m4a",
      "acc": "acc/y2s3/07.m4a",
      "video": "video/y2s3/07.mp4",
+     "lyrics": "哈利路亞讚美真神，哈利路亞阿們！\n哈利路亞讚美真神，加添我愛心！\n\n哈利路亞讚美耶穌，哈利路亞阿們！\n哈利路亞讚美耶穌，加添我信心！\n\n哈利路亞讚美聖靈，哈利路亞阿們！\n哈利路亞讚美聖靈，加添我能力！",
      "file": "audio/y2s3/07.m4a"
     },
     {
@@ -550,6 +576,7 @@
      "sing": "audio/y2s3/08.m4a",
      "acc": "acc/y2s3/08.m4a",
      "video": "video/y2s3/08.mp4",
+     "lyrics": "天父真神造人看為美好，\n無論是男孩女孩祂都愛，\n祂保護顧惜所有的小孩，\n神愛世人祂不偏待。",
      "file": "audio/y2s3/08.m4a"
     },
     {
@@ -558,6 +585,7 @@
      "sing": "audio/y2s3/09.m4a",
      "acc": "acc/y2s3/09.m4a",
      "video": "yt:hf4HQ_carAo",
+     "lyrics": "耶穌愛我我知道，\n因為聖經告訴我，\n凡小孩子主牧養，\n我雖軟弱祂強壯。\n\n主耶穌愛我，主耶穌愛我，\n主耶穌愛我，聖經上告訴我。",
      "file": "audio/y2s3/09.m4a"
     },
     {
@@ -566,6 +594,7 @@
      "sing": "audio/y2s3/10.m4a",
      "acc": "acc/y2s3/10.m4a",
      "video": "video/y2s3/10.mp4",
+     "lyrics": "與神和好，時時與人和睦，\n成為新人常常幫助人。\n與神和好，與人和睦，\n成為新人常常幫助人。",
      "file": "audio/y2s3/10.m4a"
     },
     {
@@ -574,6 +603,7 @@
      "sing": "audio/y2s3/11.m4a",
      "acc": "acc/y2s3/11.m4a",
      "video": "video/y2s3/11.mp4",
+     "lyrics": "耶穌喜愛這世上的小孩，\n祂知道所有人的名，\n所有小孩是主耶穌寶貝，\n祂是所有小孩的朋友。",
      "file": "audio/y2s3/11.m4a"
     },
     {
@@ -582,6 +612,7 @@
      "sing": "audio/y2s3/12.m4a",
      "acc": null,
      "video": "yt:8yRdl66wIkI",
+     "lyrics": "親愛的天父，禱告的時候，\n我知道祢都垂聽，謝謝祢；\n親愛的天父，禱告的時候，\n祢知道我所需要，我要感謝祢。",
      "file": "audio/y2s3/12.m4a"
     }
    ]
@@ -597,6 +628,7 @@
      "sing": "audio/y2s4/01.m4a",
      "acc": "acc/y2s4/01.m4a",
      "video": "video/y2s4/01.mp4",
+     "lyrics": "耶穌祂為門徒洗腳，\n為要與主有分，\n如此教導我們，\n謙卑效法主榜樣！\n\n藉著洗淨我雙腳，\n為顯出主大愛。\n我們彼此相愛，\n顯出聖靈與寬恕。",
      "file": "audio/y2s4/01.m4a"
     },
     {
@@ -605,6 +637,7 @@
      "sing": "audio/y2s4/02.m4a",
      "acc": "acc/y2s4/02.m4a",
      "video": "video/y2s4/02.mp4",
+     "lyrics": "耶穌愛我、永遠愛我，\n耶穌愛我、耶穌愛我；\n我也愛祂、永遠愛祂，\n因主先愛我。",
      "file": "audio/y2s4/02.m4a"
     },
     {
@@ -613,6 +646,7 @@
      "sing": "audio/y2s4/03.m4a",
      "acc": "acc/y2s4/03.m4a",
      "video": "video/y2s4/03.mp4",
+     "lyrics": "向主歌唱，（拍手）\n歡欣讚美，（踏腳）\n大家一起歡唱；\n主是良友，（拍手）\n直到永遠，（踏腳）\n讚美全歸於祂。",
      "file": "audio/y2s4/03.m4a"
     },
     {
@@ -621,6 +655,7 @@
      "sing": "audio/y2s4/04.m4a",
      "acc": "acc/y2s4/04.m4a",
      "video": "video/y2s4/04.mp4",
+     "lyrics": "哦，真理聖靈是神，\n哦，真理聖靈是耶穌。\n祂住在我心裡面，\n幫助我每一天。\n\n哦，真理聖靈鑰匙，\n帶我進天國見耶穌。\n我要學習專心禱告，\n將來在主身邊。",
      "file": "audio/y2s4/04.m4a"
     },
     {
@@ -629,6 +664,7 @@
      "sing": "audio/y2s4/05.m4a",
      "acc": "acc/y2s4/05.m4a",
      "video": "video/y2s4/05.mp4",
+     "lyrics": "主耶穌祂來世上，\n拯救我們脫離罪惡，\n靠祂恩典憑信心，\n進入美好的天庭。\n\n耶穌基督將再來，\n要帶領我們回天家，\n主基督必將再來，\n領祂兒女回天家。",
      "file": "audio/y2s4/05.m4a"
     },
     {
@@ -637,6 +673,7 @@
      "sing": "audio/y2s4/07.m4a",
      "acc": "acc/y2s4/07.m4a",
      "video": "video/y2s4/07.mp4",
+     "lyrics": "背著十架跟從我，\n背著十架跟從我，\n背著十架跟從我，\n跟從我到各各他。",
      "file": "audio/y2s4/07.m4a"
     },
     {
@@ -645,6 +682,7 @@
      "sing": "audio/y2s4/08.m4a",
      "acc": "acc/y2s4/08.m4a",
      "video": "video/y2s4/08.mp4",
+     "lyrics": "在心門外有個聲音，\n是誰在叩門？\n原來是我主耶穌，\n要住進我心裡。",
      "file": "audio/y2s4/08.m4a"
     },
     {
@@ -653,6 +691,7 @@
      "sing": "audio/y2s4/09.m4a",
      "acc": "acc/y2s4/09.m4a",
      "video": "video/y2s4/09.mp4",
+     "lyrics": "到各山嶺去傳揚，\n越過山崗到各地方，\n到各山嶺去傳揚，\n說基督已臨降。",
      "file": "audio/y2s4/09.m4a"
     },
     {
@@ -661,6 +700,7 @@
      "sing": "audio/y2s4/10.m4a",
      "acc": "acc/y2s4/10.m4a",
      "video": "video/y2s4/10.mp4",
+     "lyrics": "神真好，我們要屈膝敬拜。\n我們向祂感恩祈禱。\n感謝主賜無窮豐盛美好，\n我要一生服事主。",
      "file": "audio/y2s4/10.m4a"
     },
     {
@@ -669,6 +709,7 @@
      "sing": "audio/y2s4/11.m4a",
      "acc": "acc/y2s4/11.m4a",
      "video": "video/y2s4/11.mp4",
+     "lyrics": "主是我永遠朋友，\n祂在身旁幫助我，\n主是我永遠朋友，\n我良友！",
      "file": "audio/y2s4/11.m4a"
     }
    ]
