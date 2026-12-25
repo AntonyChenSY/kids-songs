@@ -105,6 +105,12 @@
   .video-wrap.show { display: block; }
   /* 影片 16:9 */
   .video-wrap video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  /* YouTube 播放區（預設隱藏） */
+  .video-wrap .yt { display: none; width: 100%; aspect-ratio: 16 / 9; }
+  /* YouTube 播放器填滿 */
+  .video-wrap .yt iframe { width: 100%; height: 100%; border: 0; display: block; }
+  /* 播 YouTube 時：隱藏自有播放器、顯示 YouTube */
+  .video-wrap.use-yt video { display: none; } .video-wrap.use-yt .yt { display: block; }
   /* 歌曲清單 */
   ol.songs { list-style: none; margin: 0; padding: 0; background: var(--card); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
   /* 每一列：歌曲按鈕＋愛心 */
@@ -292,6 +298,49 @@ let queue = [], queueSeason = null, queueKind = null, index = -1; // 播放清�
 let mode = 'once';        // once 播完停、one 單曲循環、all 整季循環
 let video = null;         // 影片播放器
 let media = audio;        // 目前在用的播放器
+let yt = null;            // YouTube 播放器（需要時才建立）
+
+// ===== YouTube 播放器：包裝成和 audio/video 相同的用法，循環與上下首才能共用 =====
+let ytApi = null;                                        // YouTube API 載入狀態
+function loadYtApi() {
+  if (!ytApi) ytApi = new Promise(res => {               // 只載入一次
+    window.onYouTubeIframeAPIReady = res;                // API 準備好時通知
+    const s = document.createElement('script');          // 建立 script
+    s.src = 'https://www.youtube.com/iframe_api';        // YouTube 官方 API
+    document.head.appendChild(s);                        // 載入
+  });
+  return ytApi;                                          // 回傳
+}
+class YtMedia extends EventTarget {
+  constructor(el) {
+    super();                                             // 初始化事件功能
+    this.paused = true; this.loop = false; this.p = null; // 預設狀態
+    this.ready = loadYtApi().then(() => new Promise(res => { // 等 API 與播放器都準備好
+      this.p = new YT.Player(el, {                       // 建立播放器
+        host: 'https://www.youtube-nocookie.com',        // 隱私加強模式
+        playerVars: { playsinline: 1, rel: 0, modestbranding: 1 }, // 不全螢幕、結尾只推同頻道
+        events: { onReady: () => res(), onStateChange: e => this.onState(e.data) } // 事件
+      });
+    }));
+    this.timer = setInterval(() => this.dispatchEvent(new Event('timeupdate')), 500); // 每半秒更新進度條
+  }
+  onState(s) {                                           // YouTube 狀態改變
+    if (s === 1) { this.paused = false; this.dispatchEvent(new Event('play')); }      // 播放中
+    else if (s === 2) { this.paused = true; this.dispatchEvent(new Event('pause')); } // 暫停
+    else if (s === 0) {                                  // 播完
+      if (this.loop) { this.p.seekTo(0, true); this.p.playVideo(); }                  // 單曲循環
+      else { this.paused = true; this.dispatchEvent(new Event('ended')); }            // 交給原本的播完流程
+    }
+  }
+  set src(v) { const id = v.slice(3); this.ready.then(() => this.p.loadVideoById(id)); } // 載入並播放影片
+  cue(v) { const id = v.slice(3); this.ready.then(() => this.p.cueVideoById(id)); }       // 只載入不播放
+  play() { this.ready.then(() => this.p.playVideo()); return Promise.resolve(); }         // 播放
+  pause() { this.ready.then(() => this.p.pauseVideo()); }                                 // 暫停
+  get currentTime() { return this.p && this.p.getCurrentTime ? this.p.getCurrentTime() : 0; } // 目前秒數
+  set currentTime(v) { if (this.p) this.p.seekTo(v, true); }                              // 跳到指定秒數
+  get duration() { return this.p && this.p.getDuration ? this.p.getDuration() : 0; }      // 影片長度
+  destroy() { clearInterval(this.timer); this.ready.then(() => this.p.destroy()); }       // 移除播放器
+}
 let timerEnd = 0;         // 定時結束時間（毫秒），0 表示沒有定時
 let stopAfterSong = false;// 是否播完這首就停
 let sharedSong = null;    // 從分享連結進來的歌曲
@@ -419,13 +468,21 @@ function renderSeason(id) {
 
   const wrap = document.createElement('div');            // 影片區
   wrap.className = 'video-wrap';                         // 樣式
-  wrap.innerHTML = '<video playsinline controls preload="metadata"></video>'; // 影片播放器
+  wrap.innerHTML = '<video playsinline controls preload="metadata"></video><div class="yt"><div></div></div>'; // 自有影片播放器＋YouTube 位置
   app.appendChild(wrap);                                 // 加入畫面
   if (video) video.pause();                              // 舊影片先停
+  if (yt) { yt.destroy(); yt = null; }                   // 舊的 YouTube 播放器移除
   video = wrap.querySelector('video');                   // 新播放器
   bindMedia(video);                                      // 綁定事件
   if (queueKind === 'video' && queueSeason && queueSeason.id === s.id && index >= 0) { // 回到正在播影片的頁面
-    video.src = queue[index].video; wrap.classList.add('show'); media = video; // 重新載入
+    const src = queue[index].video;                      // 目前影片
+    wrap.classList.add('show');                          // 顯示影片區
+    if (src.startsWith('yt:')) {                         // YouTube 影片
+      wrap.classList.add('use-yt');                      // 切換成 YouTube 顯示
+      yt = new YtMedia(wrap.querySelector('.yt > div')); bindMedia(yt); // 重新建立播放器
+      yt.cue(src); media = yt;                           // 只載入不自動播放
+    } else { video.src = src; media = video; }           // 自有影片：只載入不自動播放
+    updatePlayer();                                      // 更新播放鍵狀態
   }
 
   if (s.isFav && !s.songs.length) {                      // 最愛是空的
@@ -487,6 +544,7 @@ function go(id) { location.hash = id ? '#' + id : ''; }  // 換頁
 function route() {
   const [id, no, k] = location.hash.slice(1).split('/'); // 拆解網址
   if (!id && video) video.pause();                       // 回首頁停影片
+  if (!id && yt) { yt.destroy(); yt = null; if (queueKind === 'video') media = audio; } // 回首頁移除 YouTube 播放器
   if (no) {                                              // 分享連結
     sharedSong = findSong(`${id}-${parseInt(no, 10)}`);  // 找出那首歌
     if (k && KINDS[k]) { kind = k; save('kind', k); }    // 切到分享的版本
@@ -507,9 +565,16 @@ function playAt(i) {                                     // 播放清單第 i �
   const song = queue[index];                             // 歌曲
   const isVideo = queueKind === 'video';                 // 是否影片
   const wrap = video && video.parentElement;             // 影片區
-  if (isVideo) { audio.pause(); media = video; if (wrap) wrap.classList.add('show'); } // 播影片
-  else { if (video) video.pause(); if (wrap) wrap.classList.remove('show'); media = audio; } // 播音訊
-  media.src = song[queueKind];                           // 指定檔案
+  const src = song[queueKind];                           // 檔案路徑或 yt:影片代碼
+  const isYt = isVideo && src.startsWith('yt:');         // 是否為 YouTube 影片
+  audio.pause(); if (video) video.pause(); if (yt && !isYt) yt.pause(); // 先停掉其他播放器
+  if (wrap) {                                            // 有影片區時調整顯示
+    wrap.classList.toggle('show', isVideo);              // 影片模式才顯示影片區
+    wrap.classList.toggle('use-yt', isYt);               // YouTube 時隱藏自有播放器
+  }
+  if (isYt) { if (!yt) { yt = new YtMedia(wrap.querySelector('.yt > div')); bindMedia(yt); } media = yt; } // 用 YouTube 播放器
+  else media = isVideo ? video : audio;                  // 自有影片或音訊
+  media.src = src;                                       // 指定檔案
   media.loop = (mode === 'one') && !stopAfterSong;       // 單曲循環（播完這首就停時不循環）
   media.play().catch(() => {});                          // 播放
   if (isVideo) window.scrollTo({ top: 0, behavior: 'smooth' }); // 影片捲到上方
