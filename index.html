@@ -437,6 +437,11 @@ function renderSeason(id) {
   const s = id === 'fav' ? favSeason() : data.seasons.find(x => x.id === id); // 取得季別
   if (!s || (!s.isFav && !s.songs.length)) return renderHome(); // 找不到回首頁
   setAccent(s.isFav ? 'f' : s.year);                     // 配色
+  kind = load('kind', 'sing');                           // 先回到家長自己選的版本（沒選過就是範唱）
+  if (s.songs.length && !s.songs.some(x => x[kind])) {   // 這季完全沒有目前選的版本（例如只有影片）
+    const cnt = k => s.songs.filter(x => x[k]).length;   // 某版本的歌曲數
+    kind = Object.keys(KINDS).reduce((a, b) => cnt(b) > cnt(a) ? b : a); // 切到歌最多的版本（不改記住的偏好）
+  }
   app.innerHTML = '';                                    // 清空
   const head = document.createElement('header');         // 頁首
   head.className = 'top';                                // 樣式

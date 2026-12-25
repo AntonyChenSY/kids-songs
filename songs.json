@@ -106,7 +106,7 @@
      "title": "哈利路亞",
      "sing": "audio/y1s2/02.m4a",
      "acc": "acc/y1s2/02.m4a",
-     "video": null,
+     "video": "yt:0GdWcvvDRCU",
      "file": "audio/y1s2/02.m4a"
     },
     {
@@ -114,7 +114,7 @@
      "title": "你不要懼怕",
      "sing": "audio/y1s2/03.m4a",
      "acc": "acc/y1s2/03.m4a",
-     "video": null,
+     "video": "yt:aNNg3tQcsQc",
      "file": "audio/y1s2/03.m4a"
     },
     {
@@ -122,7 +122,7 @@
      "title": "讓我百姓離開",
      "sing": "audio/y1s2/04.m4a",
      "acc": "acc/y1s2/04.m4a",
-     "video": null,
+     "video": "yt:zFVUBSuBHh0",
      "file": "audio/y1s2/04.m4a"
     },
     {
@@ -130,7 +130,7 @@
      "title": "獨一真神",
      "sing": "audio/y1s2/05.m4a",
      "acc": "acc/y1s2/05.m4a",
-     "video": null,
+     "video": "yt:ynDzVc3Mrnw",
      "file": "audio/y1s2/05.m4a"
     },
     {
@@ -138,7 +138,7 @@
      "title": "凡事倚靠神",
      "sing": "audio/y1s2/07.m4a",
      "acc": "acc/y1s2/07.m4a",
-     "video": null,
+     "video": "yt:bJCq-6JTh8w",
      "file": "audio/y1s2/07.m4a"
     },
     {
@@ -146,7 +146,7 @@
      "title": "食糧從天降",
      "sing": "audio/y1s2/08.m4a",
      "acc": "acc/y1s2/08.m4a",
-     "video": null,
+     "video": "yt:7Nccz1AaWao",
      "file": "audio/y1s2/08.m4a"
     },
     {
@@ -154,7 +154,7 @@
      "title": "十誡",
      "sing": "audio/y1s2/09.m4a",
      "acc": null,
-     "video": null,
+     "video": "yt:dOyVbb5N-ck",
      "file": "audio/y1s2/09.m4a"
     },
     {
@@ -162,7 +162,7 @@
      "title": "樂意奉獻",
      "sing": "audio/y1s2/10.m4a",
      "acc": "acc/y1s2/10.m4a",
-     "video": null,
+     "video": "yt:Qw2L0qOwmmE",
      "file": "audio/y1s2/10.m4a"
     }
    ]
@@ -321,7 +321,88 @@
    "id": "y2s1",
    "year": 2,
    "season": 1,
-   "songs": []
+   "songs": [
+    {
+     "no": 1,
+     "title": "仰望我主",
+     "sing": null,
+     "acc": null,
+     "video": "yt:uxPQ6Bthr_8",
+     "file": null
+    },
+    {
+     "no": 2,
+     "title": "Who is God",
+     "sing": null,
+     "acc": null,
+     "video": "yt:zy5eywVkuME",
+     "file": null
+    },
+    {
+     "no": 3,
+     "title": "天堂是個快樂處",
+     "sing": null,
+     "acc": null,
+     "video": "yt:QpKcjv7q0t4",
+     "file": null
+    },
+    {
+     "no": 4,
+     "title": "倒不完的油",
+     "sing": null,
+     "acc": null,
+     "video": "yt:B3f6x1FIIlc",
+     "file": null
+    },
+    {
+     "no": 5,
+     "title": "傳福音",
+     "sing": null,
+     "acc": null,
+     "video": "yt:OBkFUDkTuXo",
+     "file": null
+    },
+    {
+     "no": 7,
+     "title": "只要信祂",
+     "sing": null,
+     "acc": null,
+     "video": "yt:7liReges0Ko",
+     "file": null
+    },
+    {
+     "no": 8,
+     "title": "神是如此奇妙",
+     "sing": null,
+     "acc": null,
+     "video": "yt:5Gqy3RD8Ab4",
+     "file": null
+    },
+    {
+     "no": 9,
+     "title": "親愛主，我親近祢",
+     "sing": null,
+     "acc": null,
+     "video": "yt:C1J8OS7ky84",
+     "file": null
+    },
+    {
+     "no": 10,
+     "title": "進會堂歌",
+     "sing": null,
+     "acc": null,
+     "video": "video/extra/01.mp4",
+     "file": null
+    },
+    {
+     "no": 11,
+     "title": "打招呼歌",
+     "sing": null,
+     "acc": "acc/extra/02.m4a",
+     "video": "video/extra/02.mp4",
+     "file": null
+    }
+   ]
   },
   {
    "id": "y2s2",
@@ -357,7 +438,7 @@
      "title": "禱告的時候",
      "sing": "audio/y2s2/04.m4a",
      "acc": null,
-     "video": null,
+     "video": "yt:8yRdl66wIkI",
      "file": "audio/y2s2/04.m4a"
     },
     {
@@ -381,7 +462,7 @@
      "title": "我要讚美我救主",
      "sing": "audio/y2s2/08.m4a",
      "acc": "acc/y2s2/08.m4a",
-     "video": null,
+     "video": "yt:B-Ad8aF9YMA",
      "file": "audio/y2s2/08.m4a"
     },
     {
@@ -476,7 +557,7 @@
      "title": "主耶穌愛我",
      "sing": "audio/y2s3/09.m4a",
      "acc": "acc/y2s3/09.m4a",
-     "video": null,
+     "video": "yt:hf4HQ_carAo",
      "file": "audio/y2s3/09.m4a"
     },
     {
@@ -500,7 +581,7 @@
      "title": "禱告的時候",
      "sing": "audio/y2s3/12.m4a",
      "acc": null,
-     "video": null,
+     "video": "yt:8yRdl66wIkI",
      "file": "audio/y2s3/12.m4a"
     }
    ]
@@ -621,6 +702,14 @@
      "acc": "acc/extra/03.m4a",
      "video": "video/extra/03.mp4",
      "file": "audio/extra/03.m4a"
+    },
+    {
+     "no": 4,
+     "title": "靜心聚會歌",
+     "sing": null,
+     "acc": null,
+     "video": "yt:VnjIdz0npq8",
+     "file": null
     }
    ]
   }
